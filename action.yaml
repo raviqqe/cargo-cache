@@ -9,9 +9,9 @@ runs:
   using: composite
   steps:
     - id: setup
-      shell: bash
+      shell: sh
       run: echo directory=.cargo_cache >> ${{ github.output }}
-    - shell: bash
+    - shell: sh
       run: |
         directory=${{ steps.setup.outputs.directory }}
         mkdir -p $directory
@@ -40,4 +40,4 @@ runs:
           cargo-cache-v2-${{ runner.arch }}-${{ runner.os }}-${{ github.workflow }}-
           cargo-cache-v2-${{ runner.arch }}-${{ runner.os }}-
     - run: rm -rf .cargo_cache
-      shell: bash
+      shell: sh
